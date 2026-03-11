@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./src:/app/src
+    environment:
+      DATABASE_URL: postgresql://ds:ds@host.docker.internal:5432/ds
+      MONGODB_URL: mongodb://ds:ds@host.docker.internal:27017/?authSource=admin
+      REDIS_URL: redis://host.docker.internal:6379/0
+    command:
+      [
+        "uvicorn", "apps.api.main:app", 
+        "--host", "0.0.0.0", 
+        "--port", "8081",
+        "--reload",
+        "--reload-dir", "/app/src",
+        "--reload-dir", "/app",
+      ]
+
+
+    
